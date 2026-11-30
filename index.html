@@ -142,10 +142,17 @@ body.grabbing,body.grabbing *{cursor:grabbing!important;user-select:none!importa
 #grid .gnav button i{width:8px;height:8px;border-radius:50%;background:var(--c)}
 #grid .gnav button:hover{background:var(--ink);color:#000}
 .gsec{max-width:1680px;margin:0 auto 50px;scroll-margin-top:16px}
-.gsec .ghd{display:flex;align-items:center;gap:14px;margin-bottom:16px;padding-bottom:14px;border-bottom:1px solid color-mix(in srgb,var(--c) 55%,transparent)}
-.gsec .ghd img{width:48px;height:48px;object-fit:contain;background:#f7f5f2;border-radius:10px;padding:5px;flex:none}
-.gsec .ghd b{display:block;font-family:var(--serif);font-weight:400;font-size:clamp(20px,2vw,26px);line-height:1.15}
-.gsec .ghd span{font-size:12px;color:var(--dim)}
+.gsec .ghd{display:flex;align-items:center;gap:18px;margin-bottom:18px;padding:14px 20px 14px 14px;border:1px solid color-mix(in srgb,var(--c) 38%,transparent);border-radius:18px;
+  background:linear-gradient(100deg,color-mix(in srgb,var(--c) 20%,#000) 0%,#000 75%)}
+.gsec .ghd .lgo{width:58px;height:58px;flex:none;border-radius:50%;background:#fff;display:grid;place-items:center;overflow:hidden;
+  box-shadow:0 0 0 2px color-mix(in srgb,var(--c) 75%,transparent),0 8px 24px -8px var(--c)}
+.gsec .ghd .lgo img{width:76%;height:76%;object-fit:contain;display:block}
+.gsec .ghd b{display:block;font-family:var(--serif);font-weight:400;font-size:clamp(18px,2vw,25px);line-height:1.2}
+.gsec .ghd span.ct{display:inline-block;margin-top:6px;font-size:11px;letter-spacing:.08em;color:var(--ink);padding:3px 10px;border-radius:999px;background:color-mix(in srgb,var(--c) 30%,transparent)}
+@media (max-width:600px){.gsec .ghd{gap:12px;padding:10px 14px 10px 10px}.gsec .ghd .lgo{width:44px;height:44px}}
+/* archive entrance: title and chips pop in each time it opens */
+body.gridview #grid .ghead,body.gridview #grid .gnav button{animation:popin .7s var(--ease) backwards;animation-delay:calc(.1s + var(--i,0) * 30ms)}
+@keyframes popin{from{opacity:0;transform:translateY(14px) scale(.96)}}
 /* ---------- grid ---------- */
 #grid{position:fixed;inset:0;z-index:70;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:calc(var(--pad) * 3.4) var(--pad) calc(var(--pad) * 4);background:#000;opacity:0;pointer-events:none;transition:opacity .6s var(--ease)}
 body.gridview #grid{opacity:1;pointer-events:auto}
@@ -154,7 +161,7 @@ body.gridview #grid{opacity:1;pointer-events:auto}
 #grid .ghead span{font-size:12px;color:var(--dim)}
 #grid .rows{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:clamp(10px, 1.4vw, 20px);max-width:1680px;margin:0 auto}
 #grid figure{position:relative;aspect-ratio:3/2;border-radius:3px;overflow:hidden;background:#0b0b0b;cursor:pointer}
-#grid img{width:100%;height:100%;object-fit:cover;opacity:.82;transition:transform .8s var(--ease),opacity .8s var(--ease)}
+#grid figure img{width:100%;height:100%;object-fit:cover;opacity:.82;transition:transform .8s var(--ease),opacity .8s var(--ease)}
 #grid figure:hover img{transform:scale(1.05);opacity:1}
 #grid figcaption{position:absolute;left:0;right:0;bottom:0;font-family:var(--serif);font-size:15px;background:linear-gradient(transparent,rgba(0,0,0,.82));padding:26px 14px 12px;opacity:0;transform:translateY(6px);transition:opacity .5s var(--ease),transform .5s var(--ease)}
 #grid figure:hover figcaption{opacity:1;transform:none}
@@ -331,8 +338,15 @@ footer a.l{display:block;font-size:14px;text-decoration:none;margin-bottom:9px}
 footer a.l:hover{color:var(--acc)}
 footer .bt{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:46px;padding-top:20px;border-top:1px solid rgba(244,242,239,.12);font-size:12px;color:var(--dim)}
 /* reveal on enter, hide again on leave */
-[data-rv]{opacity:0;transform:translateY(26px);transition:opacity .8s var(--ease),transform .95s var(--ease);transition-delay:var(--d,0s)}
-[data-rv].is-in{opacity:1;transform:none}
+[data-rv]{opacity:0;transform:translateY(40px);transition:opacity .85s var(--ease),transform 1s var(--ease),filter .85s var(--ease);transition-delay:var(--d,0s)}
+[data-rv="l"]{transform:translateX(-56px)}
+[data-rv="r"]{transform:translateX(56px)}
+[data-rv="s"]{transform:translateY(24px) scale(.92)}
+[data-rv].past{transform:translateY(-40px) scale(.97);transition-delay:0s}
+.h2[data-rv],.lead[data-rv],.k[data-rv]{filter:blur(10px)}
+[data-rv].is-in{opacity:1;transform:none;filter:none}
+.k[data-rv]::before{content:"";display:inline-block;vertical-align:middle;width:0;height:1px;margin-right:0;background:var(--acc);transition:width .9s var(--ease) .25s,margin .9s var(--ease) .25s}
+.k[data-rv].is-in::before{width:34px;margin-right:12px}
 
 /* ---------- responsive ---------- */
 @media (max-width:900px){
@@ -395,7 +409,7 @@ footer .bt{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;ma
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.14s!important}
-  [data-rv]{opacity:1;transform:none}
+  [data-rv],[data-rv].past{opacity:1;transform:none;filter:none}
 }
 </style>
 </head>
@@ -812,11 +826,12 @@ stage.addEventListener('pointerup',endPtr);stage.addEventListener('pointercancel
 const GROUPS=[{key:'VNU',name:'Sự kiện cấp Đại học Quốc gia Hà Nội',logo:'img/logo/vnu-mark.webp',color:'#2aa65a',events:VNU_EVENTS},
   ...SCHOOLS.map(s=>({key:s.code,name:s.name,logo:s.logo,color:s.color,events:s.events}))];
 const rows=$('#grid .rows');rows.className='groups';
-rows.insertAdjacentHTML('beforebegin',`<nav class="gnav" aria-label="Chọn trường">${GROUPS.map(g=>`<button type="button" data-jump="${g.key}" style="--c:${g.color}"><i></i>${g.key==='VNU'?'ĐHQGHN':g.key}</button>`).join('')}</nav>`);
-rows.innerHTML=GROUPS.map(g=>`<section class="gsec" id="g-${g.key}" style="--c:${g.color}"><div class="ghd"><img src="${g.logo}" alt="" loading="lazy"><div><b>${esc(g.name)}</b><span>${g.key==='VNU'?'ĐHQGHN':g.key} · ${g.events.length} sự kiện</span></div></div>
-  <div class="rows">${g.events.map(([img,t],j)=>`<figure data-g="${g.key}" data-j="${j}"><img src="${small(img)}" alt="${esc(t)}" loading="lazy" draggable="false"><figcaption>${esc(t)}</figcaption></figure>`).join('')}</div></section>`).join('');
+rows.insertAdjacentHTML('beforebegin',`<nav class="gnav" aria-label="Chọn trường">${GROUPS.map((g,i)=>`<button type="button" data-jump="${g.key}" style="--c:${g.color};--i:${i}"><i></i>${g.key==='VNU'?'ĐHQGHN':g.key}</button>`).join('')}</nav>`);
+rows.innerHTML=GROUPS.map(g=>`<section class="gsec" id="g-${g.key}" style="--c:${g.color}"><div class="ghd" data-rv="l"><span class="lgo"><img src="${g.logo}" alt="Logo ${esc(g.name)}" loading="lazy" draggable="false"></span><div><b>${esc(g.name)}</b><span class="ct">${g.key==='VNU'?'ĐHQGHN':g.key} · ${g.events.length} sự kiện</span></div></div>
+  <div class="rows">${g.events.map(([img,t],j)=>`<figure data-g="${g.key}" data-j="${j}" data-rv="s" style="--d:${(j%4)*.06}s"><img src="${small(img)}" alt="${esc(t)}" loading="lazy" draggable="false"><figcaption>${esc(t)}</figcaption></figure>`).join('')}</div></section>`).join('');
 $('#grid .gnav').addEventListener('click',e=>{const b=e.target.closest('[data-jump]');if(b)$('#g-'+b.dataset.jump).scrollIntoView({behavior:'smooth',block:'start'})});
-function setGrid(on){body.classList.toggle('gridview',on);$('#gridBtn').setAttribute('aria-label',on?'Đóng kho sự kiện':'Mở kho sự kiện')}
+function setGrid(on){body.classList.toggle('gridview',on);
+  if(on)$$('#grid [data-rv]').forEach(el=>{el.classList.remove('is-in','past');io.unobserve(el);io.observe(el)});$('#gridBtn').setAttribute('aria-label',on?'Đóng kho sự kiện':'Mở kho sự kiện')}
 $('#gridBtn').addEventListener('click',()=>setGrid(!body.classList.contains('gridview')));
 rows.addEventListener('click',e=>{const f=e.target.closest('figure');if(!f)return;const g=GROUPS.find(x=>x.key===f.dataset.g),[img,t]=g.events[+f.dataset.j];openShot(mkEv(img,t,g.key),f)});
 
@@ -881,7 +896,11 @@ $('#joinf').addEventListener('submit',e=>{
 // ---------- reveal on enter / hide on leave, count-up stats ----------
 function countUp(el){if(el.dataset.done)return;el.dataset.done=1;const to=+el.dataset.count,t0=performance.now();
   const f=t=>{const k=Math.min(1,(t-t0)/1100);el.textContent=Math.round(to*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
-const io=new IntersectionObserver(es=>es.forEach(e=>{e.target.classList.toggle('is-in',e.isIntersecting);if(e.isIntersecting)e.target.querySelectorAll('[data-count]').forEach(countUp)}),{rootMargin:'-6% 0px -8% 0px',threshold:.08});
+// paired blocks slide in from the sides, cards scale up; footer joins the reveal
+$$('.cols2>.box').forEach((el,i)=>el.setAttribute('data-rv',i%2?'r':'l'));
+$$('#team figure,#mosaic figure,#quotes .box').forEach(el=>el.setAttribute('data-rv','s'));
+$$('footer .fc>div,footer .bt').forEach((el,i)=>{el.setAttribute('data-rv','');el.style.setProperty('--d',i*.08+'s')});
+const io=new IntersectionObserver(es=>es.forEach(e=>{e.target.classList.toggle('is-in',e.isIntersecting);e.target.classList.toggle('past',!e.isIntersecting&&e.boundingClientRect.top<0);if(e.isIntersecting)e.target.querySelectorAll('[data-count]').forEach(countUp)}),{rootMargin:'-6% 0px -8% 0px',threshold:.08});
 $$('[data-rv]').forEach(el=>io.observe(el));
 
 // ---------- custom cursor ----------
