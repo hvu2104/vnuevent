@@ -39,10 +39,10 @@ header.top{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.96);bor
 header.top.scrolled{border-color:var(--line);box-shadow:0 4px 18px -12px rgba(11,46,111,.35)}
 .bar{display:flex;align-items:center;gap:24px;min-height:72px}
 .brand{display:flex;align-items:center;gap:11px;text-decoration:none}
-.brand svg{width:42px;height:42px;flex:none}
-.brand b{display:block;font-size:21px;font-weight:700;color:var(--navy);line-height:1.1;letter-spacing:-.01em}
+.brand svg{width:50px;height:50px;flex:none}
+.brand b{display:block;font-size:25px;font-weight:700;color:var(--navy);line-height:1.1;letter-spacing:-.01em}
 .brand b span{color:var(--blue-2)}
-.brand small{display:block;font-size:11.5px;color:var(--muted);line-height:1.3}
+.brand small{display:block;font-size:13px;font-weight:600;color:var(--blue);line-height:1.3;margin-top:2px}
 nav.main{margin-left:auto;display:flex;gap:4px}
 nav.main a{padding:8px 13px;border-radius:8px;font-size:15px;font-weight:500;text-decoration:none;color:var(--ink);transition:background .2s,color .2s}
 nav.main a:hover{background:var(--sky);color:var(--blue)}
@@ -53,8 +53,12 @@ nav.main a.on{color:var(--blue);background:var(--sky)}
 .hero .wrap{display:grid;grid-template-columns:1.05fr 1fr;gap:56px;align-items:center}
 .eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:14px;font-weight:500;color:var(--muted)}
 .eyebrow img{width:30px;height:30px}
-.hero h1{margin:22px 0 18px;font-size:clamp(36px,5vw,58px);line-height:1.12;font-weight:700;letter-spacing:-.02em;color:var(--navy)}
-.hero h1 .u{display:block;font-size:.42em;font-weight:600;letter-spacing:.02em;color:var(--blue-2);margin-bottom:10px}
+.hero h1{margin:0 0 22px;line-height:1.12;font-weight:700;letter-spacing:-.02em;color:var(--navy)}
+.lock{display:flex;align-items:center;gap:clamp(14px,2vw,24px)}
+.lock svg{width:clamp(76px,9vw,118px);height:clamp(76px,9vw,118px);flex:none}
+.lock .u{display:block;font-size:clamp(40px,5.4vw,64px);line-height:1;letter-spacing:-.02em}
+.lock .u span{color:var(--blue-2)}
+.lock .sl{display:block;margin-top:10px;font-size:clamp(21px,2.5vw,30px);line-height:1.25;font-weight:700;color:var(--blue)}
 .hero h1 mark{background:none;color:var(--blue);box-shadow:inset 0 -.22em 0 #cfe0ff}
 .hero p.lead{font-size:17px;color:var(--muted);max-width:520px}
 .hero .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
@@ -204,7 +208,12 @@ dialog[open]{animation:dlg .35s var(--ease)}
 .quote .who{display:flex;align-items:center;gap:10px;font-size:13.5px;color:var(--muted)}
 .quote .who b{display:block;color:var(--ink);font-size:14.5px}
 .quote .av{width:38px;height:38px;border-radius:50%;background:var(--sky);color:var(--blue);display:grid;place-items:center;font-weight:700;flex:none}
-.quote .ev{font-size:12.5px;color:var(--blue);font-weight:500}
+.quote .li{margin:-6px 0 14px 18px;font-size:14px;color:#344563}
+.strip{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:32px}
+.strip figure{position:relative;border-radius:12px;overflow:hidden;background:var(--sky)}
+.strip img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.strip figcaption{position:absolute;left:0;right:0;bottom:0;padding:22px 10px 8px;font-size:12.5px;color:#fff;background:linear-gradient(transparent,rgba(10,25,55,.78))}
+@media (max-width:860px){.strip{grid-template-columns:1fr 1fr}}
 .rate{display:flex;flex-direction:row-reverse;justify-content:flex-end;gap:4px}
 .rate input{position:absolute;opacity:0}
 .rate label{font-size:32px;line-height:1;color:#d5dbe6;cursor:pointer;transition:color .15s,transform .15s}
@@ -327,9 +336,8 @@ footer .bt{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.14);padding-t
 <section class="hero" id="trang-chu">
   <div class="wrap">
     <div>
-      <span class="eyebrow rv"><img src="img/logo/ulis.webp" alt="Logo Trường Đại học Ngoại ngữ">Dành cho sinh viên Trường Đại học Ngoại ngữ – ĐHQGHN</span>
-      <h1 class="rv" style="--d:.08s"><span class="u">UniEvent</span>Kết nối sự kiện, <mark>lan toả trải nghiệm</mark></h1>
-      <p class="lead rv" style="--d:.16s">UniEvent là website quản lý sự kiện của sinh viên ULIS. Toạ đàm, hoạt động thiện nguyện, ngày hội câu lạc bộ… đều nằm trên một trang: xem lịch, đăng ký tham gia và gửi đánh giá sau sự kiện.</p>
+      <h1 class="lock rv"><svg aria-hidden="true"><use href="#logo"/></svg><span><span class="u">Uni<span>Event</span></span><span class="sl">Kết nối sự kiện,<br><mark>lan toả trải nghiệm</mark></span></span></h1>
+      <p class="lead rv" style="--d:.12s">UniEvent là website quản lý sự kiện dành cho sinh viên ULIS, giúp kết nối và cập nhật các hoạt động trong trường trên cùng một nền tảng. Tại đây, sinh viên có thể dễ dàng theo dõi lịch sự kiện, đăng ký tham gia các chương trình và gửi đánh giá sau khi trải nghiệm, góp phần tạo nên một môi trường sinh viên năng động và gắn kết.</p>
       <div class="cta rv" style="--d:.24s"><a class="btn" href="#su-kien">Xem sự kiện</a><a class="btn ghost" href="#dang-ky">Đăng ký tham gia</a></div>
       <div class="facts rv" style="--d:.32s">
         <div><b id="fCount">0</b><span>sự kiện sắp diễn ra</span></div>
@@ -402,9 +410,10 @@ footer .bt{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.14);padding-t
         </div>
         <div class="fld" style="margin-top:14px"><label for="rFac">Khoa *</label><select id="rFac" name="faculty" required>
           <option value="">Chọn khoa</option>
-          <option>Khoa Sư phạm Tiếng Anh</option><option>Khoa NN &amp; VH các nước nói tiếng Anh</option><option>Khoa NN &amp; VH Trung Quốc</option>
+          <option>Khoa NN &amp; VH Anh</option><option>Khoa NN &amp; VH Trung Quốc</option>
           <option>Khoa NN &amp; VH Nhật Bản</option><option>Khoa NN &amp; VH Hàn Quốc</option><option>Khoa NN &amp; VH Pháp</option>
-          <option>Khoa NN &amp; VH Nga</option><option>Khoa NN &amp; VH Đức</option><option>Khoa NN &amp; VH Ả Rập</option><option>Khoa khác</option>
+          <option>Khoa NN &amp; VH Nga</option><option>Khoa NN &amp; VH Đức</option><option>Khoa NN &amp; VH Ả Rập</option>
+          <option>Khoa NN &amp; VH Việt Nam &amp; Đông Nam Á</option><option>Khoa Giáo dục Quốc tế</option><option>Khoa khác</option>
         </select><span class="er"></span></div>
         <span class="lbl">Nhận thông báo về sự kiện</span>
         <div class="checks">
@@ -437,19 +446,23 @@ footer .bt{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.14);padding-t
 <!-- ===== ĐÁNH GIÁ & PHẢN HỒI ===== -->
 <section class="sec alt" id="danh-gia" aria-labelledby="hFb">
   <div class="wrap">
-    <div class="head rv"><div><h2 id="hFb">Sinh viên nói gì về các sự kiện</h2></div></div>
+    <div class="head rv"><div><h2 id="hFb">Sinh viên nói gì về UniEvent</h2><p>Đánh giá của người dùng về website và dịch vụ của UniEvent.</p></div></div>
+    <div class="strip" id="strip"></div>
     <div class="two">
       <div>
         <div class="score rv">
           <div class="big"><span id="avg">0</span><small>/5</small><div class="stars" id="avgStars" aria-hidden="true"></div></div>
-          <div><div class="bars" id="bars"></div><p style="font-size:13.5px;color:var(--muted);margin-top:8px">Điểm trải nghiệm trung bình: <b id="avgExp" style="color:var(--navy)"></b> · <span id="fbCount"></span></p></div>
+          <div><div class="bars" id="bars"></div><p style="font-size:13.5px;color:var(--muted);margin-top:8px">Mức độ dễ sử dụng trung bình: <b id="avgExp" style="color:var(--navy)"></b> · <span id="fbCount"></span></p></div>
         </div>
         <div class="quotes" id="quotes"></div>
       </div>
       <form class="panel rv" id="fbForm" style="--d:.08s" novalidate>
-        <h3>Đánh giá sự kiện</h3><p>Bạn đã tham gia sự kiện nào? Cho chúng mình biết cảm nhận nhé.</p>
-        <div class="fld"><label for="fEvent">Sự kiện đã tham gia *</label><select id="fEvent" required></select><span class="er"></span></div>
-        <div class="fld"><span class="lbl" id="starLbl">Đánh giá chung *</span>
+        <h3>Đánh giá website UniEvent</h3><p>Trải nghiệm của bạn giúp nhóm cải thiện website và dịch vụ.</p>
+        <div class="fld"><label for="fEvent">Bạn dùng UniEvent chủ yếu để *</label><select id="fEvent" required>
+          <option value="">Chọn một mục</option><option>Tìm và theo dõi sự kiện</option><option>Đăng ký tham gia sự kiện</option>
+          <option>Nhận thông báo, nhắc lịch</option><option>Check-in tại sự kiện</option><option>Gửi góp ý cho ban tổ chức</option>
+        </select><span class="er"></span></div>
+        <div class="fld"><span class="lbl" id="starLbl">Đánh giá chung về website *</span>
           <div class="rate" role="radiogroup" aria-labelledby="starLbl">
             <input type="radio" name="star" id="s5" value="5"><label for="s5" title="5 sao">★</label>
             <input type="radio" name="star" id="s4" value="4"><label for="s4" title="4 sao">★</label>
@@ -457,7 +470,7 @@ footer .bt{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.14);padding-t
             <input type="radio" name="star" id="s2" value="2"><label for="s2" title="2 sao">★</label>
             <input type="radio" name="star" id="s1" value="1"><label for="s1" title="1 sao">★</label>
           </div><span class="er" id="starEr"></span></div>
-        <div class="fld"><label for="fExp">Chấm điểm trải nghiệm (1–10)</label><div class="range"><input type="range" id="fExp" min="1" max="10" value="8"><output id="fExpOut" for="fExp">8</output></div></div>
+        <div class="fld"><label for="fExp">Mức độ dễ sử dụng (1–10)</label><div class="range"><input type="range" id="fExp" min="1" max="10" value="8"><output id="fExpOut" for="fExp">8</output></div></div>
         <div class="fld"><label for="fText">Nhận xét *</label><textarea id="fText" maxlength="400" placeholder="Điều bạn thích, điều cần cải thiện…" required></textarea><span class="er"></span></div>
         <div class="fld"><label for="fName">Tên hiển thị</label><input id="fName" maxlength="40" placeholder="Để trống nếu muốn ẩn danh"></div>
         <button class="btn" type="submit">Gửi đánh giá</button>
@@ -514,41 +527,33 @@ footer .bt{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.14);padding-t
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const pad=n=>String(n).padStart(2,'0');
-const TODAY=new Date(2026,11,5); // shortcut: demo calendar is pinned to Dec 2026, switch to new Date() when real data arrives
+const TODAY=new Date(2026,11,8); // shortcut: demo calendar is pinned to Dec 2026, switch to new Date() when real data arrives
 const store={get(k){try{return JSON.parse(localStorage.getItem(k))||[]}catch{return[]}},add(k,v){try{const a=store.get(k);a.push(v);localStorage.setItem(k,JSON.stringify(a))}catch{}}};
 
 const CATS={hoc:['Toạ đàm học thuật','#1a56c4'],thien:['Thiện nguyện','#16865c'],van:['Văn hoá – Nghệ thuật','#b5487d'],clb:['CLB & Kỹ năng','#7a52c7'],nghe:['Hướng nghiệp','#c26a12'],tt:['Thể thao','#0f8a9c']};
-const IMG=n=>`img/ev${pad(n)}-s.webp`;
-// demo events (dates around Dec 2026 – Jan 2027); two photos are real ULIS photos from the team's brief
+const IMG=n=>`img/su-kien/${n}.webp`;
+// real ULIS events and photos from the team's Drive; dates/slots are demo values except the Sương giăng workshop (from its poster)
 const EVENTS=[
  {id:1,t:'Toạ đàm “Ngoại ngữ và hành trình phát triển bản thân”',c:'hoc',d:'2026-12-10',h:'14:00 – 16:30',p:'Hội trường lớn, ĐHNN',o:'Đoàn Thanh niên ĐHNN',img:'img/ulis-toadam.webp',n:300,r:212,feat:1,
-  x:'Khách mời là cựu sinh viên ULIS chia sẻ cách dùng ngoại ngữ để mở cơ hội học tập, làm việc và phát triển bản thân. Có phần hỏi đáp trực tiếp.'},
- {id:2,t:'ULIS Club Day mùa xuân – Ngày hội các câu lạc bộ',c:'clb',d:'2026-12-19',h:'8:00 – 17:00',p:'Sân trường ĐHNN',o:'Hội Sinh viên ĐHNN',img:'img/ulis-clubday.webp',n:1000,r:640,feat:1,
-  x:'Hơn 40 câu lạc bộ học thuật, văn nghệ, thể thao và tình nguyện giới thiệu hoạt động, biểu diễn và tuyển thành viên mới.'},
- {id:3,t:'Chiến dịch “Mùa đông ấm” – quyên góp áo ấm cho vùng cao',c:'thien',d:'2026-12-14',h:'7:30 – 11:30',p:'Sảnh nhà A2, ĐHNN',o:'CLB Tình nguyện ULIS',img:IMG(9),n:80,r:51,feat:1,
-  x:'Nhận quyên góp áo ấm, sách vở và phân loại đồ gửi tới các điểm trường vùng cao. Tham gia được cộng giờ tình nguyện.'},
- {id:4,t:'Hội nghị Nghiên cứu khoa học sinh viên',c:'hoc',d:'2026-12-17',h:'8:00 – 11:30',p:'Phòng hội thảo, nhà A1',o:'Phòng Khoa học Công nghệ',img:IMG(1),n:150,r:96,
-  x:'Các nhóm sinh viên trình bày đề tài nghiên cứu về ngôn ngữ, văn hoá và giảng dạy ngoại ngữ. Hội đồng góp ý trực tiếp.'},
- {id:5,t:'Workshop “Viết CV và phỏng vấn bằng tiếng Anh”',c:'nghe',d:'2026-12-12',h:'14:00 – 16:00',p:'Phòng 201, nhà B3',o:'Trung tâm Hỗ trợ sinh viên',img:IMG(12),n:60,r:58,
-  x:'Chuyên viên tuyển dụng hướng dẫn viết CV, thư xin việc và luyện phỏng vấn thử theo cặp.'},
- {id:6,t:'Workshop kỹ năng thuyết trình trước đám đông',c:'clb',d:'2026-12-16',h:'18:00 – 20:00',p:'Phòng 305, nhà A2',o:'CLB Kỹ năng ULIS',img:IMG(3),n:50,r:33,
-  x:'Thực hành mở đầu, giữ nhịp và xử lý câu hỏi. Mỗi người có 3 phút thuyết trình và nhận góp ý.'},
- {id:7,t:'CLB Trao đổi ngôn ngữ – buổi giao lưu cuối kỳ',c:'clb',d:'2026-12-11',h:'17:30 – 19:30',p:'Thư viện ĐHNN',o:'CLB Language Exchange',img:IMG(19),n:70,r:41,
-  x:'Ghép cặp luyện nói với sinh viên quốc tế theo ngôn ngữ: Anh, Nhật, Hàn, Trung, Pháp, Đức.'},
- {id:8,t:'Bếp ăn yêu thương tại Bệnh viện K',c:'thien',d:'2026-12-20',h:'6:00 – 10:00',p:'Bệnh viện K, Tân Triều',o:'CLB Tình nguyện ULIS',img:IMG(10),n:30,r:30,
-  x:'Nấu và phát suất ăn miễn phí cho bệnh nhân và người nhà. Số lượng có hạn, ưu tiên người đăng ký trước.'},
- {id:9,t:'Đêm nhạc Giáng sinh “ULIS Xmas Night”',c:'van',d:'2026-12-24',h:'19:00 – 21:30',p:'Sân khấu ngoài trời, ĐHNN',o:'CLB Âm nhạc ULIS',img:IMG(4),n:500,r:318,
-  x:'Các tiết mục hát, nhảy và nhạc cụ của sinh viên các khoa. Vé miễn phí, check-in bằng mã QR.'},
- {id:10,t:'Ngày hội việc làm ngành ngôn ngữ',c:'nghe',d:'2026-12-26',h:'8:30 – 16:00',p:'Hội trường lớn, ĐHNN',o:'Trung tâm Hỗ trợ sinh viên',img:IMG(15),n:400,r:187,
-  x:'Gặp gỡ doanh nghiệp tuyển biên – phiên dịch, giáo viên, nhân sự đối ngoại. Mang theo CV để nộp tại chỗ.'},
- {id:11,t:'Giải chạy chào năm mới ULIS Run 2027',c:'tt',d:'2027-01-03',h:'6:00 – 9:00',p:'Khuôn viên ĐHQGHN, Cầu Giấy',o:'Đoàn Thanh niên ĐHNN',img:IMG(20),n:600,r:274,
-  x:'Cự ly 3 km và 5 km. Nhận số báo danh tại sảnh nhà A2 trước ngày chạy.'},
- {id:12,t:'Ngày hội Văn hoá các nước',c:'van',d:'2027-01-09',h:'9:00 – 17:00',p:'Sân trường ĐHNN',o:'Liên chi đoàn các khoa',img:IMG(18),n:800,r:205,
-  x:'Gian hàng ẩm thực, trang phục và trò chơi của các khoa ngôn ngữ, biểu diễn văn hoá từ nhiều quốc gia.'},
- {id:13,t:'Toạ đàm “Dịch thuật trong thời đại AI”',c:'hoc',d:'2027-01-14',h:'14:00 – 16:00',p:'Phòng hội thảo, nhà A1',o:'Khoa NN & VH các nước nói tiếng Anh',img:IMG(8),n:200,r:64,
-  x:'Giảng viên và dịch giả bàn về vai trò của người dịch khi công cụ dịch máy ngày càng phổ biến.'},
- {id:14,t:'Giao hữu bóng đá nam nữ giữa các khoa',c:'tt',d:'2026-12-27',h:'15:00 – 18:00',p:'Sân bóng ĐHQGHN',o:'CLB Bóng đá ULIS',img:IMG(6),n:120,r:88,
-  x:'Đăng ký theo đội hoặc cá nhân để được ghép đội. Có giải cho đội thắng và cầu thủ xuất sắc.'}
+  x:'Khách mời chia sẻ cách dùng ngoại ngữ để mở cơ hội học tập, làm việc và phát triển bản thân. Có phần hỏi đáp trực tiếp với sinh viên.'},
+ {id:2,t:'Talkshow “Cầu nối văn hoá – ngôn ngữ: theo góc nhìn từ nghề hướng dẫn viên”',c:'van',d:'2026-12-12',h:'14:00 – 16:30',p:'Hội trường, ĐHNN',o:'Khoa NN & VH Ả Rập',img:IMG('cau-noi'),n:250,r:176,feat:1,
+  x:'Hướng dẫn viên du lịch chia sẻ vai trò của ngôn ngữ và hiểu biết văn hoá khi đưa khách quốc tế khám phá Việt Nam.'},
+ {id:3,t:'Tuyển thành viên CLB Bóng bàn ULIS (UTTC)',c:'tt',d:'2026-12-13',h:'16:00 – 18:00',p:'Nhà thể chất, ĐHQGHN',o:'ULIS Table Tennis Club',img:IMG('bong-ban'),pos:'center 40%',n:60,r:27,
+  x:'Đợt tuyển thành viên mới của CLB Bóng bàn ULIS. Không yêu cầu kinh nghiệm, có buổi tập thử và hướng dẫn cơ bản.'},
+ {id:4,t:'Toạ đàm “Định hướng nghề nghiệp tương lai cho sinh viên ngôn ngữ Hàn Quốc trong thời đại AI”',c:'nghe',d:'2026-12-16',h:'9:00 – 11:30',p:'Phòng hội thảo, ĐHNN',o:'Khoa NN & VH Hàn Quốc',img:IMG('han-ai'),n:120,r:98,feat:1,
+  x:'Chuyên gia chia sẻ về thay đổi của thị trường việc làm cho người học tiếng Hàn khi AI phát triển, và cách sinh viên chuẩn bị kỹ năng.'},
+ {id:5,t:'Toạ đàm nâng cao kỹ năng nghiên cứu khoa học cho sinh viên',c:'hoc',d:'2026-12-18',h:'14:00 – 16:30',p:'Hội trường, ĐHNN',o:'Trường Đại học Ngoại ngữ – ĐHQGHN',img:IMG('nckh'),n:200,r:143,
+  x:'Hướng dẫn quy trình viết và gửi bài nghiên cứu: chọn đề tài, viết bản thảo, xét duyệt và phản biện.'},
+ {id:6,t:'ULIS Club Day – Ngày hội các câu lạc bộ',c:'clb',d:'2026-12-19',h:'8:00 – 17:00',p:'Sân trường ĐHNN',o:'Hội Sinh viên ĐHNN',img:'img/ulis-clubday.webp',n:1000,r:640,
+  x:'Các câu lạc bộ học thuật, văn nghệ, thể thao và tình nguyện giới thiệu hoạt động, biểu diễn và tuyển thành viên mới.'},
+ {id:7,t:'Talkshow “Văn hoá ẩm thực 3 miền”',c:'van',d:'2026-12-20',h:'15:00 – 17:00',p:'Phòng sinh hoạt chung, ĐHNN',o:'CLB ULIS Vietnamese',img:IMG('am-thuc'),n:80,r:52,
+  x:'Giao lưu cùng sinh viên Việt Nam và quốc tế về món ăn đặc trưng của ba miền Bắc – Trung – Nam.'},
+ {id:8,t:'Toạ đàm hướng nghiệp ngành du lịch',c:'nghe',d:'2026-12-26',h:'9:00 – 11:00',p:'Phòng hội thảo, ĐHNN',o:'Trường Đại học Ngoại ngữ – ĐHQGHN',img:IMG('du-lich'),n:100,r:61,
+  x:'Khách mời từ doanh nghiệp du lịch chia sẻ công việc điều hành tour và cơ hội cho sinh viên ngoại ngữ.'},
+ {id:9,t:'Chung kết cuộc thi “Uliser tìm hiểu sức khoẻ giới tính”',c:'clb',d:'2027-01-08',h:'14:00 – 17:00',p:'Hội trường, ĐHNN',o:'ULIS Health Club',img:IMG('suc-khoe'),n:150,r:74,
+  x:'Vòng chung kết của cuộc thi tìm hiểu sức khoẻ giới tính dành cho sinh viên ULIS. Khán giả được tham gia trả lời câu hỏi và nhận quà.'},
+ {id:10,t:'Workshop “Sương giăng đỉnh đèo, tình gieo bản nhỏ”',c:'thien',d:'2026-12-05',h:'17:00 – 21:00',p:'Không gian Ươm mầm Khởi nghiệp Sáng tạo ULIS – tầng 3 A6',o:'CLB Sức Trẻ',img:IMG('suong-giang'),pos:'center 18%',n:120,r:120,
+  x:'Làm vòng tay handmade/phonestrap, chiếu phim, chụp photobooth và tô tượng. Tham gia từ 2 hoạt động nhận thư cảm ơn (tương đương GCN A1), được ghi nhận hồ sơ thực tập và cộng điểm rèn luyện.'}
 ].sort((a,b)=>a.d.localeCompare(b.d));
 const EV=Object.fromEntries(EVENTS.map(e=>[e.id,e]));
 const dOf=e=>{const [y,m,d]=e.d.split('-').map(Number);return new Date(y,m-1,d)};
@@ -558,13 +563,13 @@ const upcoming=EVENTS.filter(e=>dOf(e)>=TODAY);
 $('#fCount').textContent=upcoming.length;
 
 function card(e){const t=dOf(e),left=e.n-e.r,[cn]=CATS[e.c];
-  return `<button type="button" class="card rv" data-id="${e.id}"><div class="im"><img src="${e.img}" alt="" loading="lazy"><span class="date"><b>${pad(t.getDate())}</b><span>Th ${t.getMonth()+1}</span></span></div>
+  return `<button type="button" class="card rv" data-id="${e.id}"><div class="im"><img src="${e.img}" alt="" loading="lazy"${e.pos?` style="object-position:${e.pos}"`:''}><span class="date"><b>${pad(t.getDate())}</b><span>Th ${t.getMonth()+1}</span></span></div>
   <div class="bd"><h3>${esc(e.t)}</h3><span class="meta">${cn} · ${e.h}<br>${esc(e.p)}</span>
   <span class="slots">${left>0?`Còn ${left}/${e.n} chỗ`:'Đã đủ chỗ · nhận danh sách chờ'}<i style="--p:${Math.round(e.r/e.n*100)}%"></i></span></div></button>`}
 
 // featured banner
 const feat=EVENTS.filter(e=>e.feat);let fi=0,ft;
-$('#banner').innerHTML=feat.map((e,i)=>`<div class="slide${i?'':' on'}" role="group" aria-roledescription="slide" aria-label="${i+1} / ${feat.length}"><div class="txt"><h3>${esc(e.t)}</h3><p class="when">${CATS[e.c][0]} · ${fmt(e)} · ${e.h}<br>${esc(e.p)}</p><button class="btn" type="button" data-id="${e.id}">Xem chi tiết</button></div><img src="${e.img}" alt=""></div>`).join('')
+$('#banner').innerHTML=feat.map((e,i)=>`<div class="slide${i?'':' on'}" role="group" aria-roledescription="slide" aria-label="${i+1} / ${feat.length}"><div class="txt"><h3>${esc(e.t)}</h3><p class="when">${CATS[e.c][0]} · ${fmt(e)} · ${e.h}<br>${esc(e.p)}</p><button class="btn" type="button" data-id="${e.id}">Xem chi tiết</button></div><img src="${e.img}" alt=""${e.pos?` style="object-position:${e.pos}"`:''}></div>`).join('')
  +`<div class="dots">${feat.map((e,i)=>`<button type="button" aria-label="Sự kiện nổi bật ${i+1}"${i?'':' class="on"'}></button>`).join('')}</div>`;
 function show(i){fi=(i+feat.length)%feat.length;$$('#banner .slide').forEach((s,j)=>s.classList.toggle('on',j===fi));$$('#banner .dots button').forEach((b,j)=>b.classList.toggle('on',j===fi))}
 const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -602,7 +607,7 @@ $('#calNext').onclick=()=>{month=new Date(month.getFullYear(),month.getMonth()+1
 // detail dialog
 const dlg=$('#dlg');
 function openEvent(id){const e=EV[id],[cn]=CATS[e.c],left=e.n-e.r;
-  $('#dlBody').innerHTML=`<button class="x" type="button" aria-label="Đóng" data-close>×</button><img src="${e.img}" alt="">
+  $('#dlBody').innerHTML=`<button class="x" type="button" aria-label="Đóng" data-close>×</button><img src="${e.img}" alt=""${e.pos?` style="object-position:${e.pos}"`:''}>
   <div class="in"><h3 id="dTitle">${esc(e.t)}</h3>
   <dl><dt>Lĩnh vực</dt><dd>${cn}</dd><dt>Thời gian</dt><dd>${fmt(e)} · ${e.h}</dd><dt>Địa điểm</dt><dd>${esc(e.p)}</dd><dt>Ban tổ chức</dt><dd>${esc(e.o)}</dd><dt>Số chỗ</dt><dd>${left>0?`Còn ${left} / ${e.n} chỗ`:'Đã đủ chỗ, nhận danh sách chờ'}</dd></dl>
   <p>${esc(e.x)}</p><div class="act"><button class="btn" type="button" data-reg="${e.id}">Đăng ký tham gia</button><button class="btn ghost" type="button" data-close>Đóng</button></div></div>`;
@@ -615,7 +620,6 @@ dlg.addEventListener('click',ev=>{
 // selects
 const opts=list=>list.map(e=>`<option value="${e.id}">${pad(dOf(e).getDate())}/${pad(dOf(e).getMonth()+1)} · ${esc(e.t)}</option>`).join('');
 $('#rEvent').innerHTML='<option value="">Chọn sự kiện</option>'+opts(upcoming);
-$('#fEvent').innerHTML='<option value="">Chọn sự kiện</option>'+opts(EVENTS);
 
 // validation helper
 function check(el,ok,msg){const f=el.closest('.fld');f.classList.toggle('bad',!ok);f.querySelector('.er').textContent=ok?'':msg;return ok}
@@ -635,10 +639,11 @@ $('#subForm').addEventListener('submit',ev=>{ev.preventDefault();const m=$('#sub
 
 // feedback: featured quotes + live averages
 const SEED=[
- {e:1,s:5,x:9,n:'Ngọc Anh',w:'Sinh viên năm 2 · Khoa Sư phạm Tiếng Anh',q:'Khách mời chia sẻ rất thật, phần hỏi đáp kéo dài mà không ai muốn về. Đăng ký trên UniEvent xong có email nhắc nên mình không quên.'},
- {e:2,s:5,x:10,n:'Minh Đức',w:'Chủ nhiệm CLB Guitar ULIS',q:'Club Day năm nay CLB mình nhận gần 80 đơn đăng ký thành viên. Danh sách có sẵn ngay sau ngày hội, không phải nhập lại từ giấy.'},
- {e:3,s:4,x:8,n:'Phương Thảo',w:'Sinh viên năm 3 · Khoa NN & VH Hàn Quốc',q:'Dễ đăng ký ca tình nguyện và được cộng giờ đầy đủ. Mong lần sau có thêm điểm nhận đồ ở ký túc xá.'},
- {e:5,s:5,x:9,n:'Hoàng Long',w:'Sinh viên năm 4 · Khoa NN & VH Nhật Bản',q:'Workshop CV rất thực tế, được sửa CV ngay tại chỗ. Lịch tháng trên web giúp mình thấy cả các buổi hướng nghiệp tiếp theo.'}];
+ {s:5,x:9,n:'Thu Trang',w:'Sinh viên năm 2 · Khoa NN & VH Anh',q:'Rất tiện ở một điểm đó chính là thông tin rất tập trung, trước kia thì mỗi chỗ một cái, fanpage CLB, rồi của khoa, của trung tâm hỗ trợ sinh viên nên rất là phiền. Nên là rất thực tế cho sinh viên.'},
+ {s:5,x:9,n:'Minh Quân',w:'Sinh viên năm 3 · Khoa NN & VH Trung Quốc',q:'Mình trải nghiệm thấy ok đấy chứ. Những lúc mà vội thì có nhắc. Còn giúp mình xem được các sự kiện để tham gia bổ sung cho hồ sơ thực tập nữa. Đỡ phải khổ sở đi soi rồi đi hỏi mọi người.',
+  li:['Tiện check-in','Thích tham gia loại sự kiện nào thì có thể tìm thấy dễ hơn','Được góp ý, feedback nhanh hơn (trước kia góp ý mà chậm)','Nhanh gọn lẹ + đẹp']},
+ {s:4,x:8,n:'Khánh Linh',w:'Sinh viên năm 1 · Khoa Giáo dục Quốc tế',q:'Mình thấy web dùng rất ổn ạ, bình thường mình không hay onl nhiều nên cũng không biết có nhiều sự kiện đang diễn ra nên rất tiếc, nhưng nhờ web này mà mình đã có thể biết được những thông tin về sự kiện mà mình cần tham gia.'},
+ {s:5,x:9,n:'Hải Yến',w:'Sinh viên năm 2 · Khoa NN & VH Hàn Quốc',q:'Website khá hữu ích và dễ sử dụng ạ. Mình thích nhất là các sự kiện được tổng hợp ở cùng một nơi nên không mất quá nhiều thời gian tìm kiếm. Nhờ vậy, mình có thể chủ động sắp xếp thời gian, tham gia nhiều hoạt động thú vị hơn và có thêm cơ hội giao lưu với các bạn sinh viên khác.'}];
 const SR=['','Rất tệ','Chưa tốt','Bình thường','Tốt','Tuyệt vời'];
 const starStr=s=>'★'.repeat(s)+`<i>${'★'.repeat(5-s)}</i>`;
 // background ratings so the summary reflects more than the 4 featured quotes (demo numbers)
@@ -651,21 +656,22 @@ function renderFb(){
   $('#avg').textContent=avg.toFixed(1).replace('.',',');$('#avgStars').innerHTML=starStr(Math.round(avg));
   $('#avgExp').textContent=(expSum/n).toFixed(1).replace('.',',')+'/10';$('#fbCount').textContent=`${n} lượt đánh giá`;
   $('#bars').innerHTML=[5,4,3,2,1].map(s=>`<div><span>${s}★</span><i style="--p:${(cnt[s]/n*100).toFixed(1)}%"></i><span>${cnt[s]}</span></div>`).join('');
-  $('#quotes').innerHTML=all.slice(0,4).map((f,i)=>`<div class="quote rv in" style="--d:${i*.06}s"><span class="stars" aria-label="${f.s} trên 5 sao">${starStr(f.s)}</span><p>“${esc(f.q)}”</p>
-    <div class="who"><span class="av" aria-hidden="true">${esc((f.n||'A').trim().split(/\s+/).pop()[0])}</span><span><b>${esc(f.n||'Ẩn danh')}</b>${esc(f.w)} · <span class="ev">${esc(EV[f.e].t)}</span></span></div></div>`).join('')}
+  $('#quotes').innerHTML=all.slice(0,4).map((f,i)=>`<div class="quote rv in" style="--d:${i*.06}s"><span class="stars" aria-label="${f.s} trên 5 sao">${starStr(f.s)}</span><p>“${esc(f.q)}”</p>${f.li?`<ul class="li">${f.li.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}
+    <div class="who"><span class="av" aria-hidden="true">${esc((f.n||'A').trim().split(/\s+/).pop()[0])}</span><span><b>${esc(f.n||'Ẩn danh')}</b>${esc(f.w)}</span></div></div>`).join('')}
+$('#strip').innerHTML=[EV[2],EV[4],EV[7],EV[9]].map((e,i)=>`<figure class="rv" style="--d:${i*.06}s"><img src="${e.img}" alt="${esc(e.t)}" loading="lazy"><figcaption>${esc(e.t.replace(/[“”]/g,''))}</figcaption></figure>`).join('');
 renderFb();
 $('#fExp').oninput=e=>$('#fExpOut').textContent=e.target.value;
 $('#fbForm').addEventListener('submit',ev=>{ev.preventDefault();const msg=$('#fbMsg'),star=$('#fbForm input[name=star]:checked');
-  const ok=[check($('#fEvent'),!!$('#fEvent').value,'Hãy chọn sự kiện.'),check($('#fText'),$('#fText').value.trim().length>=10,'Nhận xét cần ít nhất 10 ký tự.')].every(Boolean);
+  const ok=[check($('#fEvent'),!!$('#fEvent').value,'Hãy chọn một mục.'),check($('#fText'),$('#fText').value.trim().length>=10,'Nhận xét cần ít nhất 10 ký tự.')].every(Boolean);
   $('#starEr').textContent=star?'':'Hãy chọn số sao.';
   if(!ok||!star){msg.className='msg no';msg.textContent='Vui lòng kiểm tra lại các mục được đánh dấu.';return}
-  store.add('ue-fb',{e:+$('#fEvent').value,s:+star.value,x:+$('#fExp').value,n:$('#fName').value.trim(),w:`${SR[star.value]} · ${$('#fExp').value}/10 điểm`,q:$('#fText').value.trim()});
+  store.add('ue-fb',{s:+star.value,x:+$('#fExp').value,n:$('#fName').value.trim(),w:`${$('#fEvent').value} · dễ sử dụng ${$('#fExp').value}/10`,q:$('#fText').value.trim()});
   renderFb();msg.className='msg ok';msg.textContent='Cảm ơn bạn! Đánh giá đã được thêm vào danh sách phản hồi.';ev.target.reset();$('#fExpOut').textContent=8});
 
-// team: photo from img/thanhvien/<MSSV>.jpg when the team adds it, silhouette until then
+// team: photo from img/thanhvien/<MSSV>.webp when the team adds it, silhouette until then
 const TEAM=[['Trần Thùy An','25042319','Trưởng nhóm · Quản lý dự án'],['Vũ Thị Thùy An','25041994','Thiết kế giao diện'],['Vũ Thu An','24042225','Phát triển giao diện'],
  ['Bùi Đức Anh','25040003','Phát triển chức năng'],['Bùi Hà Anh','25042320','Nội dung & truyền thông'],['Bùi Lã Mai Anh','25042321','Khảo sát người dùng'],['Bùi Lâm Anh','25040004','Kiểm thử']];
-$('#team').insertAdjacentHTML('beforeend',TEAM.map(([n,id,r],i)=>`<div class="mem rv" style="--d:${(i%4)*.06}s"><div class="ph"><svg aria-hidden="true"><use href="#person"/></svg><img src="img/thanhvien/${id}.jpg" alt="Ảnh ${esc(n)}" loading="lazy" hidden onload="this.hidden=false;this.previousElementSibling.remove()" onerror="this.remove()"></div><b>${esc(n)}</b><span>MSSV ${id}</span><span class="role">${r}</span></div>`).join(''));
+$('#team').insertAdjacentHTML('beforeend',TEAM.map(([n,id,r],i)=>`<div class="mem rv" style="--d:${(i%4)*.06}s"><div class="ph"><svg aria-hidden="true"><use href="#person"/></svg><img src="img/thanhvien/${id}.webp" alt="Ảnh ${esc(n)}" loading="lazy" hidden onload="this.hidden=false;this.previousElementSibling.remove()" onerror="this.remove()"></div><b>${esc(n)}</b><span>MSSV ${id}</span><span class="role">${r}</span></div>`).join(''));
 
 // header state + active nav link
 const hdr=$('#top'),links=$$('nav.main a');
